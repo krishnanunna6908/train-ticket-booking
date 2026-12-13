@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Train Ticket Booking</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🚆 RailGo</div>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#search">Book Tickets</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Train Ticket Booking</h1>
+        <p>Search trains and book your journey easily</p>
+    </section>
+
+    <main>
+
+        <section class="search-box" id="search">
+
+            <h2>Search Your Train</h2>
+
+            <form id="searchForm">
+
+                <div class="input-group">
+                    <label>From Station</label>
+                    <input
+                        type="text"
+                        id="from"
+                        placeholder="Enter source station"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>To Station</label>
+                    <input
+                        type="text"
+                        id="to"
+                        placeholder="Enter destination station"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Journey Date</label>
+                    <input
+                        type="date"
+                        id="journeyDate"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Search Trains</button>
+
+            </form>
+
+        </section>
+
+        <section class="train-section" id="trainSection" hidden>
+
+            <h2>Available Trains</h2>
+
+            <div id="trainResults"></div>
+
+        </section>
+
+        <section class="booking-box" id="bookingSection" hidden>
+
+            <h2>Passenger Details</h2>
+
+            <p id="selectedTrain"></p>
+
+            <form id="bookingForm">
+
+                <div class="input-group">
+                    <label>Passenger Name</label>
+                    <input
+                        type="text"
+                        id="passengerName"
+                        placeholder="Enter your name"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Confirm Booking</button>
+
+            </form>
+
+        </section>
+
+        <section class="confirmation" id="confirmation" hidden>
+        </section>
+
+        <p id="message" role="status"></p>
+
+    </main>
+
+    <footer id="about">
+        <p>© 2026 RailGo Train Booking Demo</p>
+        <p>Demo application – Not affiliated with IRCTC.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
