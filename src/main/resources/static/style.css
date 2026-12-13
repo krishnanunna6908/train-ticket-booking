@@ -1,0 +1,216 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* Header */
+
+header {
+    background: #10264b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* Hero */
+
+.hero {
+    background: linear-gradient(120deg, #123d75, #2878cf);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+/* Main */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* Search box */
+
+.search-box,
+.booking-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+h2 {
+    margin-bottom: 25px;
+    color: #123d75;
+}
+
+form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: end;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+button {
+    padding: 14px 20px;
+    background: #1764bd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #104987;
+}
+
+/* Train cards */
+
+.train-section {
+    margin-bottom: 30px;
+}
+
+.train-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.train-card h3 {
+    color: #123d75;
+    margin-bottom: 10px;
+}
+
+.train-card p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.fare {
+    font-size: 20px;
+    color: #16844b;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Booking */
+
+.booking-box form {
+    grid-template-columns: 1fr auto;
+}
+
+.confirmation {
+    background: #e3f7e9;
+    border-left: 5px solid #16844b;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.confirmation h2 {
+    color: #16844b;
+}
+
+#message {
+    color: #bd2525;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #10264b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-box form {
+        grid-template-columns: 1fr;
+    }
+
+    .train-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+}
