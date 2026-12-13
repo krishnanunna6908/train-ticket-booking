@@ -1,97 +1,70 @@
 
 pipeline {
-
     agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
 
     stages {
 
         stage('Checkout') {
-
             steps {
-
                 echo 'Downloading source code from GitHub'
-
                 checkout scm
-
             }
         }
 
         stage('Java Version') {
-
             steps {
-
-                bat 'java -version'
-
-                bat 'mvn -version'
-
+                echo 'Checking Java and Maven versions'
+                sh 'java -version'
+                sh 'mvn -version'
             }
         }
 
         stage('Build') {
-
             steps {
-
-                echo 'Building Java application'
-
-                bat 'mvn clean compile'
-
+                echo 'Compiling Java application'
+                sh 'mvn clean compile'
             }
         }
 
         stage('Test') {
-
             steps {
-
                 echo 'Running test cases'
-
-                bat 'mvn test'
-
+                sh 'mvn test'
             }
         }
 
         stage('Package') {
-
             steps {
-
                 echo 'Creating executable JAR'
-
-                bat 'mvn package -DskipTests'
-
+                sh 'mvn package -DskipTests'
             }
         }
 
         stage('Archive Artifact') {
-
             steps {
-
-                archiveArtifacts artifacts: 'target/*.jar',
-                                 fingerprint: true
-
+                archiveArtifacts(
+                    artifacts: 'target/*.jar',
+                    fingerprint: true
+                )
             }
         }
-
     }
 
     post {
-
         success {
-
             echo 'Train Booking application built successfully!'
-
         }
 
         failure {
-
             echo 'Pipeline failed. Check Console Output.'
-
         }
 
         always {
-
-            echo 'Jenkins pipeline execution completed.'
-
+            echo 'Pipeline execution completed.'
         }
-
     }
-
 }
